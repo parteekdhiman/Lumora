@@ -32,12 +32,13 @@ const SavedJobs = () => {
                 key={job._id} 
                 id={job._id}
                 title={job.title}
-                company={job.companyName}
+                company={job.company}
                 location={job.location}
-                type={job.jobType}
-                salary={`$${job.salaryRange.min.toLocaleString()} - $${job.salaryRange.max.toLocaleString()}`}
-                tags={job.skills}
+                type={job.type}
+                salary={job.salary}
+                tags={job.tags}
                 isSaved={true} 
+                isActive={job.isActive}
               />
             ))}
           </div>

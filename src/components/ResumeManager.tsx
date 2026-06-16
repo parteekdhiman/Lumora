@@ -74,8 +74,12 @@ export const ResumeManager = () => {
       queryClient.invalidateQueries({ queryKey: ["resume"] });
       toast({ title: "Analysis Complete", description: "AI has finished reviewing your resume." });
     },
-    onError: () => {
-      toast({ title: "Analysis Failed", description: "AI could not process your resume at this time.", variant: "destructive" });
+    onError: (error: any) => {
+      toast({ 
+        title: "Analysis Failed", 
+        description: error.response?.data?.message || "AI could not process your resume at this time.", 
+        variant: "destructive" 
+      });
     }
   });
 
