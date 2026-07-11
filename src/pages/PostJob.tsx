@@ -87,7 +87,7 @@ const PostJob = () => {
               <CardDescription className="mt-1">Fill in the details to create a job listing</CardDescription>
             </div>
             <JobGeneratorModal 
-              onSuccess={(aiData) => {
+              onSuccess={(aiData, aiFormData) => {
                 const combinedReqs = [
                   ...(aiData.requirements || []),
                   ...(aiData.qualifications || [])
@@ -95,10 +95,14 @@ const PostJob = () => {
                 
                 setFormData((prev) => ({
                   ...prev,
+                  title: aiFormData?.title || prev.title,
+                  company: aiFormData?.company || prev.company,
+                  type: aiFormData?.employmentType || prev.type,
+                  experienceLevel: aiFormData?.experienceLevel || prev.experienceLevel,
                   description: aiData.summary || prev.description,
                   responsibilities: aiData.responsibilities ? aiData.responsibilities.join('\n') : prev.responsibilities,
                   requirements: combinedReqs.length > 0 ? combinedReqs.join('\n') : prev.requirements,
-                  tags: aiData.preferredSkills ? aiData.preferredSkills.join(', ') : prev.tags,
+                  tags: aiData.preferredSkills ? aiData.preferredSkills.join(', ') : (aiFormData?.skills || prev.tags),
                 }));
               }}
             />

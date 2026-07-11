@@ -18,7 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import api from "@/utils/api";
 
 interface JobGeneratorModalProps {
-  onSuccess: (jobData: any) => void;
+  onSuccess: (jobData: any, originalFormData: any) => void;
 }
 
 export const JobGeneratorModal = ({ onSuccess }: JobGeneratorModalProps) => {
@@ -39,7 +39,7 @@ export const JobGeneratorModal = ({ onSuccess }: JobGeneratorModalProps) => {
       return data.data;
     },
     onSuccess: (data) => {
-      onSuccess(data);
+      onSuccess(data, formData);
       toast({
         title: "Job Generated!",
         description: "AI has successfully drafted the job description.",

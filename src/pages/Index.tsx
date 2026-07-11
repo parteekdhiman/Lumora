@@ -253,7 +253,7 @@ const Index = () => {
             </div>
             <span className="text-lg font-bold text-foreground">Lumora</span>
           </div>
-          <p>© 2024 Lumora SaaS. Built for the modern career.</p>
+          <p>© 2026 Lumora SaaS. Built for the modern career.</p>
         </div>
       </footer>
     </div>

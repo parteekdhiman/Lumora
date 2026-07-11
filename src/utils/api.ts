@@ -37,13 +37,19 @@ api.interceptors.response.use(
       // Extract specific error message if provided by backend securely
       if (data && data.message && typeof data.message === 'string') {
         friendlyMessage = data.message;
-      } else if (status === 401) {
-        friendlyMessage = 'Your session has expired. Please log in again.';
+      } 
+      
+      if (status === 401) {
+        if (friendlyMessage === 'Server temporarily unavailable') {
+            friendlyMessage = 'Your session has expired. Please log in again.';
+        }
         localStorage.removeItem('auth-storage'); // Clears zustand auth store
         window.location.href = '/auth'; // Auto logout
       } else if (status === 403) {
-        friendlyMessage = 'You do not have permission to perform this action.';
-      } else if (status >= 500) {
+        if (friendlyMessage === 'Server temporarily unavailable') {
+            friendlyMessage = 'You do not have permission to perform this action.';
+        }
+      } else if (status >= 500 && friendlyMessage === 'Server temporarily unavailable') {
         friendlyMessage = 'Unable to load data';
       }
     } else if (error.request) {
